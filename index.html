@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for wedad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-black: #05020a;
+      --bg-card: rgba(16, 7, 31, 0.94);
+      --purple-deep: #4c1d95;
+      --purple-royal: #7e22ce;
+      --purple-neon: #a855f7;
+      --purple-bright: #d8b4fe;
+      --text-white: #faf5ff;
+      --text-lilac: #e9d5ff;
+      --border-glow: rgba(168, 85, 247, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Cairo", sans-serif;
+      color: var(--text-white);
+      background:
+        radial-gradient(circle at 15% 25%, rgba(126, 34, 206, 0.32), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.24), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.2), transparent 65%),
+        var(--bg-black);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* حاوية الكلمات المتطايرة يمين ويسار */
+    .floating-lyrics-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .lyric-item {
+      position: absolute;
+      bottom: -80px;
+      color: rgba(233, 213, 255, 0.82);
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+      text-shadow:
+        0 0 12px rgba(168, 85, 247, 0.9),
+        0 0 28px rgba(126, 34, 206, 0.7);
+      animation: floatUp linear infinite;
+    }
+
+    .lyric-item.faint {
+      color: rgba(192, 132, 252, 0.34);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(126, 34, 206, 0.4);
+    }
+
+    .music-note {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(216, 180, 254, 0.52);
+      font-size: 1.55rem;
+      user-select: none;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.85);
+      animation: floatUp linear infinite;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #f3e8ff;
+      box-shadow: 0 0 8px #a855f7, 0 0 16px #c084fc;
+      opacity: 0.7;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.95);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(12px) scale(1);
+      }
+      88% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(-10px) scale(1.03);
+        opacity: 0;
+      }
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.25;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 0.95;
+        transform: scale(1.35);
+      }
+    }
+
+    /* البطاقة الرئيسية */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glow);
+      border-radius: 26px;
+      padding: 34px 30px;
+      text-align: center;
+      box-shadow:
+        0 0 40px rgba(126, 34, 206, 0.34),
+        0 0 14px rgba(168, 85, 247, 0.2),
+        0 24px 60px rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .brand-title {
+      direction: ltr;
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--purple-bright);
+      text-shadow: 0 0 20px rgba(168, 85, 247, 0.75);
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      width: 150px;
+      height: 2px;
+      margin: 0 auto 22px;
+      background: linear-gradient(90deg, transparent, var(--purple-neon), transparent);
+      border-radius: 999px;
+    }
+
+    .question-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 30px;
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: "Cairo", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 12px 34px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+      border: none;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--purple-royal), var(--purple-neon));
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(147, 51, 234, 0.5);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.75);
+    }
+
+    .btn-no {
+      background: rgba(76, 29, 149, 0.35);
+      color: var(--purple-bright);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+    }
+
+    .btn-no:hover {
+      transform: translateY(-2px);
+      background: rgba(107, 33, 168, 0.55);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .confession-header {
+      direction: ltr;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--purple-bright);
+      margin-bottom: 14px;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.5);
+    }
+
+    .confession-message {
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 2.05;
+      color: var(--text-white);
+      background: rgba(11, 4, 24, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: inset 0 0 24px rgba(126, 34, 206, 0.16);
+    }
+
+    .special-date {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--purple-bright);
+      line-height: 1.9;
+      margin-bottom: 20px;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.5);
+    }
+
+    .btn-back {
+      background: rgba(76, 29, 149, 0.25);
+      color: var(--text-lilac);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      padding: 9px 26px;
+      font-size: 0.98rem;
+    }
+
+    .btn-back:hover {
+      color: #ffffff;
+      background: rgba(126, 34, 206, 0.45);
+      border-color: var(--purple-neon);
+    }
+
+    @media (max-width: 768px) {
+      .lyric-item {
+        font-size: 0.95rem !important;
+        opacity: 0.55;
+      }
+
+      .card {
+        padding: 26px 20px;
+      }
+
+      .confession-message {
+        font-size: 1.1rem;
+        line-height: 1.95;
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- طبقة الكلمات المتطايرة في الخلفية يمين ويسار -->
+  <div class="floating-lyrics-bg" id="lyrics-bg" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- شاشة البداية -->
+    <section id="screen-start" class="screen active">
+      <h1 class="brand-title">for wedad</h1>
+      <div class="divider"></div>
+      <p class="question-text">دودي عادي اقولك شي ؟</p>
+      <div class="actions">
+        <button class="btn btn-yes" onclick="showScreen('screen-yes')">ايوا</button>
+        <button class="btn btn-no" onclick="showScreen('screen-no')">لا</button>
+      </div>
+    </section>
+
+    <!-- شاشة الاعتراف عند اختيار ايوا -->
+    <section id="screen-yes" class="screen">
+      <div class="confession-header">for wedad 💜</div>
+      <p class="confession-message">
+        ودادي والله مدري ايش حكتب بس اني حفضفض هنا يا دودي اقسم بالله اني احبك مررره والله احبببك اليوم لمممن سمعت احوبك منك اقسم بالله اني كذا حسيت قلبي طاير والله اعشقك يا دودي ياخي والله احب كل شي فيكي يدودي خدودك وعيونك والله لا يحرمني منك ويخليلي عيونك الحلوه
+      </p>
+      <div class="divider"></div>
+      <p class="special-date">
+        12/12/2026<br />
+        احووبك يودادي
+      </p>
+      <button class="btn btn-back" onclick="showScreen('screen-start')">رجوع</button>
+    </section>
+
+    <!-- شاشة عند اختيار لا -->
+    <section id="screen-no" class="screen">
+      <h2 class="brand-title">for wedad</h2>
+      <div class="divider"></div>
+      <p class="question-text">لا مو بكيفك ههههههههههههههههههه</p>
+      <button class="btn btn-back" onclick="showScreen('screen-start')">رجوع للسؤال</button>
+    </section>
+  </main>
+
+  <script>
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((el) => {
+        el.classList.remove("active");
+      });
+      document.getElementById(screenId).classList.add("active");
+    }
+
+    // توليد الكلمات المتطايرة يمين ويسار الشاشة
+    const lyricsBg = document.getElementById("lyrics-bg");
+
+    const floatingItems = [
+      // الجانب الأيسر
+      { text: "أحبك يلا افهمها", side: "left", pos: "4%", size: "1.35rem", duration: 15, delay: 0, faint: false },
+      { text: "أحبك يا رشيق القلب", side: "left", pos: "9%", size: "1.4rem", duration: 18, delay: -4, faint: false },
+      { text: "أحبك وصل وبعاد", side: "left", pos: "3%", size: "1.25rem", duration: 16, delay: -8, faint: false },
+      { text: "أحبك رضا وعناد", side: "left", pos: "12%", size: "1.3rem", duration: 19, delay: -12, faint: false },
+      { text: "أحبك ليه انا مدري", side: "left", pos: "5%", size: "1.3rem", duration: 17, delay: -6, faint: false },
+      { text: "ايه احبك حب مضمون واكيد", side: "left", pos: "10%", size: "1.25rem", duration: 20, delay: -10, faint: false },
+      { text: "أحبك ليه انا مدري", side: "left", pos: "19%", size: "1.05rem", duration: 22, delay: -14, faint: true },
+      { text: "ايه احبك حب مضمون واكيد", side: "left", pos: "22%", size: "1rem", duration: 24, delay: -3, faint: true },
+
+      // الجانب الأيمن
+      { text: "أحبك يلا افهمها", side: "right", pos: "5%", size: "1.45rem", duration: 16, delay: -2, faint: false },
+      { text: "أحبك وصل وبعاد", side: "right", pos: "7%", size: "1.35rem", duration: 18, delay: -7, faint: false },
+      { text: "أحبك رضا وعناد", side: "right", pos: "10%", size: "1.4rem", duration: 17, delay: -11, faint: false },
+      { text: "أحبك يا رشيق القلب", side: "right", pos: "4%", size: "1.3rem", duration: 20, delay: -15, faint: false },
+      { text: "أحبك ليه انا مدري", side: "right", pos: "6%", size: "1.3rem", duration: 16, delay: -9, faint: false },
+      { text: "ايه احبك حب مضمون واكيد", side: "right", pos: "11%", size: "1.25rem", duration: 19, delay: -13, faint: false },
+      { text: "أحبك ليه انا مدري", side: "right", pos: "18%", size: "1.05rem", duration: 23, delay: -5, faint: true },
+      { text: "ايه احبك حب مضمون واكيد", side: "right", pos: "22%", size: "1rem", duration: 21, delay: -16, faint: true }
+    ];
+
+    floatingItems.forEach((item) => {
+      const el = document.createElement("div");
+      el.className = "lyric-item" + (item.faint ? " faint" : "");
+      el.textContent = item.text;
+      el.style[item.side] = item.pos;
+      el.style.fontSize = item.size;
+      el.style.animationDuration = item.duration + "s";
+      el.style.animationDelay = item.delay + "s";
+      lyricsBg.appendChild(el);
+    });
+
+    // نوتات موسيقية ولمعات خفيفة يمين ويسار
+    const notes = [
+      { symbol: "♪", side: "left", pos: "15%", duration: 14, delay: -3 },
+      { symbol: "♫", side: "left", pos: "7%", duration: 17, delay: -10 },
+      { symbol: "♪", side: "right", pos: "14%", duration: 15, delay: -5 },
+      { symbol: "♫", side: "right", pos: "8%", duration: 18, delay: -12 }
+    ];
+
+    notes.forEach((n) => {
+      const noteEl = document.createElement("div");
+      noteEl.className = "music-note";
+      noteEl.textContent = n.symbol;
+      noteEl.style[n.side] = n.pos;
+      noteEl.style.animationDuration = n.duration + "s";
+      noteEl.style.animationDelay = n.delay + "s";
+      lyricsBg.appendChild(noteEl);
+    });
+
+    for (let i = 0; i < 24; i++) {
+      const spark = document.createElement("div");
+      spark.className = "sparkle";
+      const isLeft = i % 2 === 0;
+      spark.style[isLeft ? "left" : "right"] = (2 + Math.random() * 24) + "%";
+      spark.style.top = (5 + Math.random() * 90) + "%";
+      spark.style.animationDelay = (Math.random() * 3) + "s";
+      lyricsBg.appendChild(spark);
+    }
+  </script>
+</body>
+</html>
